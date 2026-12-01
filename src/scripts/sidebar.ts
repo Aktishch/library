@@ -1,4 +1,4 @@
-import { getData, hideScrollbar, html, isRu, logError, media, showScrollbar } from '@utils'
+import { getData, hideScrollbar, HTML, IS_RU, logError, MEDIA, showScrollbar } from '@utils'
 
 const DATA_SIDEBAR = getData('sidebar')
 const DATA_OPEN = getData('open')
@@ -14,7 +14,7 @@ export const closeSidebar = (sidebar: HTMLElement) => {
 }
 
 const handleValueError = (value: string) => {
-  logError(isRu ? `У ${DATA_SIDEBAR}-${value} отсутствует значение` : `${DATA_SIDEBAR}-${value} is missing a value`)
+  logError(IS_RU ? `У ${DATA_SIDEBAR}-${value} отсутствует значение` : `${DATA_SIDEBAR}-${value} is missing a value`)
 }
 
 const resizeObserver = new ResizeObserver((entries) => {
@@ -23,10 +23,10 @@ const resizeObserver = new ResizeObserver((entries) => {
   entries.forEach((entry) => {
     const sidebar = entry.target as HTMLDivElement
     const value = sidebar.dataset.breakpoint
-    const breakpoint: number = value && value in media ? media[value] : media.lg
+    const breakpoint: number = value && value in MEDIA ? MEDIA[value] : MEDIA.lg
 
     window.requestAnimationFrame(() => {
-      if (html.clientWidth >= breakpoint) {
+      if (HTML.clientWidth >= breakpoint) {
         closeSidebar(sidebar)
       }
     })

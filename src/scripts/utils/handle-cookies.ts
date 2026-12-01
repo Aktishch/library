@@ -1,5 +1,5 @@
-import { hostname } from '@utils/hostname'
-import { html } from '@utils/html'
+import { HOSTNAME } from '@utils/hostname'
+import { HTML } from '@utils/html'
 
 interface CookieOptions {
   name: string
@@ -11,7 +11,7 @@ interface CookieOptions {
 export const COOKIE_EXPIRES_DAYS = 365
 
 export const setCookies = ({ name, value, path, expires }: CookieOptions) => {
-  const domain = html.dataset.domain || hostname
+  const domain = HTML.dataset.domain || HOSTNAME
   const cookieName = encodeURIComponent(name)
   const cookieValue = encodeURIComponent(value)
   const date = new Date()

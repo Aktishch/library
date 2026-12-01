@@ -1,4 +1,4 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_COUNTER = getData('counter')
 const HIDDEN_CLASSNAME = 'hidden'
@@ -13,7 +13,7 @@ export default (container: Document | HTMLElement = document) => {
 
   if (!subtitle || !timer) {
     logError(
-      isRu
+      IS_RU
         ? `У ${DATA_COUNTER} отсутствует дочерний элемент ${DATA_COUNTER}-(subtitle, timer)`
         : `The ${DATA_COUNTER} does not have a ${DATA_COUNTER}-(subtitle, timer) child element`
     )

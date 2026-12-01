@@ -1,12 +1,11 @@
-import { getData, getTouchDevice, source } from '@utils'
+import { getTouchDevice, SOURCE } from '@utils'
 
-const DATA_SNOW = getData('snow')
 const SNOWFLAKE_CLASSNAME = 'snowflake'
 
 export default (container: Document | HTMLElement = document) => {
   if (getTouchDevice()) return
 
-  const snow: HTMLDivElement | null = container.querySelector(`*[${DATA_SNOW}]`)
+  const snow: HTMLDivElement | null = container.querySelector('*[data-snow]')
 
   if (!snow) return
 
@@ -24,7 +23,7 @@ export default (container: Document | HTMLElement = document) => {
     }
 
     snowflake.classList.add(SNOWFLAKE_CLASSNAME)
-    snowflake.src = `${source}/img/pictures/snow.png`
+    snowflake.src = `${SOURCE}/img/pictures/snow.png`
     snowflake.style.width = `${20 + size}px`
     snowflake.style.top = `${clientY}px`
     snowflake.style.left = `${clientX}px`

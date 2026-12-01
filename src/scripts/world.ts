@@ -1,4 +1,4 @@
-import { getData, source } from '@utils'
+import { getData, SOURCE } from '@utils'
 
 const DATA_WORLD = getData('world')
 const ICON_SIZE = 24
@@ -60,7 +60,7 @@ export default (container: Document | HTMLElement = document) => {
     image.classList.add(IMAGE_CLASSNAME)
     rect.classList.add(...RECT_CLASSNAMES)
     text.classList.add(...TEXT_CLASSNAMES)
-    image.setAttribute('href', `${source}/img/pictures/flag.svg`)
+    image.setAttribute('href', `${SOURCE}/img/pictures/flag.svg`)
     image.setAttribute('width', String(ICON_SIZE))
     image.setAttribute('height', String(ICON_SIZE))
     image.setAttribute('y', String(centerY - ICON_SIZE - 5))

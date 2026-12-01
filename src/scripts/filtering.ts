@@ -1,5 +1,5 @@
 import { TARGET_ID } from '@scripts/scroll-to'
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 interface ItemOptions {
   condition: boolean
@@ -109,7 +109,7 @@ export default (container: Document | HTMLElement = document) => {
 
     if (!categories.length) {
       logError(
-        isRu
+        IS_RU
           ? `У ${DATA_FILTER} отсутствует дочерний элемент ${DATA_FILTER}-category`
           : `The ${DATA_FILTER} does not have a ${DATA_FILTER}-category child element`
       )

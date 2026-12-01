@@ -90,7 +90,7 @@
         <div class="absolute top-10 right-0 bg-white rounded-lg shadow-md opacity-0 invisible scale-90 transition-[opacity,visibility,scale] w-full group-data-[accordion=active]/accordion:opacity-100 group-data-[accordion=active]/accordion:visible group-data-[accordion=active]/accordion:scale-100" data-accordion-content>
           <div class="flex flex-col gap-4 p-4">
             {% for item in nav.blocks %}
-            <a class="btn btn-gray text-sm underline-offset-4 hover:underline" data-waved="dark" data-scroll-to href="{{ item.href }}" draggable="false">
+            <a class="btn btn-gray text-sm underline-offset-4 hover:underline" data-waved="dark" href="{{ item.href }}" draggable="false">
               {{ item.text }}
             </a>
             {% endfor %}
@@ -178,7 +178,7 @@
           <div data-accordion-content>
             <div class="flex flex-col items-start gap-2 pl-5 pt-2">
               {% for item in nav.blocks %}
-              <a class="text-lg underline-offset-4 hover:underline" data-scroll-to data-sidebar-close="menu" href="{{ item.href }}" draggable="false">
+              <a class="text-lg underline-offset-4 hover:underline" data-sidebar-close="menu" href="{{ item.href }}" draggable="false">
                 {{ item.text }}
               </a>
               {% endfor %}

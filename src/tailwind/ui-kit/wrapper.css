@@ -1,28 +1,32 @@
 @layer components {
   .wrapper {
-    --wrapper-block: 40px;
-    --wrapper-inline: calc(100vw - 32px);
+    --wrapper-value: calc(100vw - 32px);
+    --wrapper-inline: calc(50% - ((var(--wrapper-value)) / 2));
 
-    padding: var(--wrapper-block) calc(50% - ((var(--wrapper-inline)) / 2));
+    @apply px-(--wrapper-inline) py-10;
 
     @media (width >= theme(--breakpoint-sm)) {
-      --wrapper-block: 48px;
-      --wrapper-inline: calc(var(--breakpoint-sm) - 36px);
+      --wrapper-value: calc(var(--breakpoint-sm) - 36px);
+
+      @apply py-12;
     }
 
     @media (width >= theme(--breakpoint-md)) {
-      --wrapper-block: 56px;
-      --wrapper-inline: calc(var(--breakpoint-md) - 48px);
+      --wrapper-value: calc(var(--breakpoint-md) - 48px);
+
+      @apply py-14;
     }
 
     @media (width >= theme(--breakpoint-lg)) {
-      --wrapper-block: 64px;
-      --wrapper-inline: calc(var(--breakpoint-lg) - 52px);
+      --wrapper-value: calc(var(--breakpoint-lg) - 52px);
+
+      @apply py-16;
     }
 
     @media (width >= theme(--breakpoint-xl)) {
-      --wrapper-block: 80px;
-      --wrapper-inline: calc(var(--breakpoint-xl) - 136px);
+      --wrapper-value: calc(var(--breakpoint-xl) - 136px);
+
+      @apply py-20;
     }
   }
 }

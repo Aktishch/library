@@ -1,4 +1,4 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_SOCIAL = getData('social')
 const SHOW_VALUE = 'show'
@@ -13,7 +13,7 @@ export default (container: Document | HTMLElement = document) => {
 
   if (!round || !button) {
     logError(
-      isRu
+      IS_RU
         ? `У ${DATA_SOCIAL} отсутствует дочерний элемент ${DATA_SOCIAL}-(round, button)`
         : `The ${DATA_SOCIAL} does not have a ${DATA_SOCIAL}-(round, button) child element`
     )

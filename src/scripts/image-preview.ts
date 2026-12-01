@@ -1,10 +1,7 @@
-import { getData, getValidate, handleFile, isRu, logError, uploadFile } from '@utils'
+import { getData, getValidate, handleFile, IS_RU, logError, uploadFile } from '@utils'
 
 const AVATAR_VALUE = 'avatar'
 const DATA_PREVIEW = getData('preview')
-const DATA_FORM = getData('form')
-const DATA_ERROR = getData('error')
-const DATA_AVATAR = getData(AVATAR_VALUE)
 const OPACITY_CLASSNAME = 'opacity-50'
 const POINTER_CLASSNAME = 'pointer-events-none'
 const DISABLED_CLASSNAMES = ['pointer-events-none', 'opacity-50']
@@ -15,17 +12,17 @@ export default (container: Document | HTMLElement = document) => {
   if (!previews.length) return
 
   previews.forEach((preview) => {
-    const form: HTMLFormElement | null = preview.closest(`[${DATA_FORM}]`)
+    const form: HTMLFormElement | null = preview.closest('[data-form]')
     const drag: HTMLDivElement | null = preview.querySelector(`*[${DATA_PREVIEW}-drag]`)
     const image: HTMLImageElement | null = preview.querySelector(`*[${DATA_PREVIEW}-image]`)
     const remove: HTMLButtonElement | null = preview.querySelector(`*[${DATA_PREVIEW}-remove]`)
     const label: HTMLLabelElement | null = preview.querySelector(`*[${DATA_PREVIEW}-label]`)
     const input: HTMLInputElement | null = preview.querySelector(`*[${DATA_PREVIEW}-input]`)
-    const error: HTMLSpanElement | null = preview.querySelector(`*[${DATA_ERROR}]`)
+    const error: HTMLSpanElement | null = preview.querySelector('*[data-error]')
 
     if (!drag || !image || !remove || !label || !input || !error) {
       logError(
-        isRu
+        IS_RU
           ? `У ${DATA_PREVIEW} отсутствует дочерний элемент ${DATA_PREVIEW}-(drag, image, remove, label, input, error)`
           : `The ${DATA_PREVIEW} does not have a ${DATA_PREVIEW}-(drag, image, remove, label, input, error) child element`
       )
@@ -59,7 +56,7 @@ export default (container: Document | HTMLElement = document) => {
           const { file, url } = await uploadFile(files[0])
 
           if (!handleFile({ error, file, type, size })) {
-            throw isRu ? 'Файл не прошёл валидацию' : 'File validation failed'
+            throw IS_RU ? 'Файл не прошёл валидацию' : 'File validation failed'
           }
 
           drag.classList.add(POINTER_CLASSNAME)
@@ -73,7 +70,7 @@ export default (container: Document | HTMLElement = document) => {
             const submitBtn: HTMLButtonElement | null = form.querySelector('button[type="submit"]')
 
             if (previewValue && submitBtn) {
-              const avatar: HTMLImageElement | null = document.querySelector(`*[${DATA_AVATAR}="${previewValue}"]`)
+              const avatar: HTMLImageElement | null = document.querySelector(`*[data-avatar="${previewValue}"]`)
 
               submitBtn.click()
 
@@ -100,7 +97,7 @@ export default (container: Document | HTMLElement = document) => {
         const response = await fetch(requestUrl)
 
         if (!response.ok) {
-          throw isRu ? 'Путь к изображению указан неверно' : 'The path to the image is incorrect'
+          throw IS_RU ? 'Путь к изображению указан неверно' : 'The path to the image is incorrect'
         }
 
         const blob = await response.blob()

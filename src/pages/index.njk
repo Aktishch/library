@@ -17,7 +17,7 @@
   {{ image(src = '/img/pictures/logo', format = 'svg', className = 'w-full max-w-2xl mb-10 transition-[opacity,translate] duration-1000 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10', data = 'data-anim') }}
   {{ title(text = 'Main block', className = 'bg-linear-to-r from-primary via-black to-black bg-clip-text text-fill-transparent text-stroke-primary mb-5 sm:mb-10 transition-[opacity,translate] duration-500 delay-100 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10', data = 'data-anim data-movement="blend"') }}
   <div class="w-full max-w-48 transition-[opacity,translate] duration-500 delay-200 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10" data-anim>
-    <a class="btn btn-primary btn-fill btn-lg w-full" data-waved data-scroll-to href="#content" draggable="false">Show more</a>
+    <a class="btn btn-primary btn-fill btn-lg w-full" data-waved href="#content" draggable="false">Show more</a>
   </div>
 </section>
 
@@ -242,7 +242,7 @@
           </p>
         </div>
         <div data-filtering-card="filtering" data-filtering-value="1">
-          <form class="flex flex-col gap-5 w-full max-w-sm mx-auto" data-form="submt" data-save="save" data-datepicker>
+          <form class="flex flex-col gap-5 w-full max-w-sm mx-auto" data-form="submit" data-save="save" data-datepicker>
             <input type="hidden" value="Тема" name="theme">
             <label data-label>
               <h5 class="font-medium text-xl mb-2">

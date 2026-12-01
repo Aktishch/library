@@ -1,5 +1,5 @@
 import { checkQuizSlide } from '@scripts/quiz'
-import { getData, isRu, logError, media } from '@utils'
+import { getData, IS_RU, logError, MEDIA } from '@utils'
 import Swiper from 'swiper'
 import { Autoplay, EffectCoverflow, Grid, Navigation, Pagination, Scrollbar, Thumbs } from 'swiper/modules'
 
@@ -8,12 +8,11 @@ Swiper.defaults.touchStartPreventDefault = false
 
 const DATA_SLIDER = getData('slider')
 const DATA_QUIZ = getData('quiz')
-const DATA_DESCRIPTION = getData('description')
-const { sm, md, lg, xl } = media
+const { sm, md, lg, xl } = MEDIA
 
 const handleValueError = (value: string) => {
   logError(
-    isRu
+    IS_RU
       ? `У ${DATA_SLIDER}="${value}" отсутствует дочерний элемент ${DATA_SLIDER}-swiper="${value}"`
       : `The ${DATA_SLIDER}="${value}" does not have a ${DATA_SLIDER}-swiper="${value}" child element`
   )
@@ -241,7 +240,7 @@ const initBgSlider = (container: Document | HTMLElement) => {
 }
 
 const initDescriptionSlider = (container: Document | HTMLElement) => {
-  const description: HTMLDivElement | null = container.querySelector(`*[${DATA_DESCRIPTION}]`)
+  const description: HTMLDivElement | null = container.querySelector('*[data-description]')
 
   if (!description) return
 

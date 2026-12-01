@@ -1,4 +1,4 @@
-import { isRu } from '@utils/is-ru'
+import { IS_RU } from '@utils/is-ru'
 
 interface HandlerOptions {
   file: File
@@ -13,17 +13,17 @@ export const handleFile = ({ file, error, type, size }: HandlerOptions) => {
   const maxSize = size * Math.pow(1024, 2)
   const errorMessage = {
     type: '',
-    size: isRu ? `Размер не более ${size} мб` : `The size is not more than ${size} MB`
+    size: IS_RU ? `Размер не более ${size} мб` : `The size is not more than ${size} MB`
   }
   let allowedTypes: string[] = []
 
   if (type === 'img') {
-    errorMessage.type = isRu ? 'Только jpg или png' : 'Only jpg or png'
+    errorMessage.type = IS_RU ? 'Только jpg или png' : 'Only jpg or png'
     allowedTypes = ['image/jpeg', 'image/png']
   }
 
   if (type === 'doc') {
-    errorMessage.type = isRu ? 'Только pdf, docx, jpg или png' : 'Only pdf, docx, jpg or png'
+    errorMessage.type = IS_RU ? 'Только pdf, docx, jpg или png' : 'Only pdf, docx, jpg or png'
     allowedTypes = [
       'application/pdf',
       'application/vnd.openxmlformats-officedocument.wordprocessingml.document',

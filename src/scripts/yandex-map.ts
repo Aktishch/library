@@ -1,4 +1,4 @@
-import { getData, isRu, logError, source } from '@utils'
+import { getData, IS_RU, logError, SOURCE } from '@utils'
 import ymaps from 'ymaps'
 
 declare global {
@@ -14,8 +14,7 @@ interface YandexOptions extends ymaps {
 }
 
 const DATA_YANDEX = getData('yandex')
-const DATA_LOADER = getData('loader')
-const LANGUARE = isRu ? 'ru_RU' : 'en_US'
+const LANGUAGE = IS_RU ? 'ru_RU' : 'en_US'
 const POINT_SIZE = [62, 62]
 const { marks } = window
 const MARKS_LENGTH = marks.length
@@ -37,13 +36,13 @@ export default (container: Document | HTMLElement = document) => {
   if (!yandex) return
 
   if (!MARKS_LENGTH) {
-    logError(isRu ? 'Отсутствуют элементы в window.marks' : 'There are no elements in window.marks')
+    logError(IS_RU ? 'Отсутствуют элементы в window.marks' : 'There are no elements in window.marks')
     return
   }
 
   const observer = new IntersectionObserver(
     (entries, observer) => {
-      entries.forEach((entry) => {
+      entries.forEach(async (entry) => {
         const yandex = entry.target as HTMLElement
 
         if (entry.isIntersecting) {
@@ -51,45 +50,44 @@ export default (container: Document | HTMLElement = document) => {
 
           if (!yandexMap) return
 
-          const loader: HTMLDivElement | null = yandex.querySelector(`*[${DATA_LOADER}]`)
+          const loader: HTMLDivElement | null = yandex.querySelector('*[data-loader]')
 
-          ;(ymaps as YandexOptions)
-            .load(`https://api-maps.yandex.ru/2.1/?lang=${LANGUARE}`)
-            .then((maps) => {
-              const map = new maps.Map(yandexMap, {
-                center: getCenter(marks),
-                zoom: 16
-              })
+          try {
+            const maps = await (ymaps as YandexOptions).load(`https://api-maps.yandex.ru/2.1/?lang=${LANGUAGE}`)
 
-              map.controls.remove('geolocationControl')
-              map.controls.remove('searchControl')
-              map.controls.remove('trafficControl')
-              map.controls.remove('typeSelector')
-              map.controls.remove('fullscreenControl')
-              map.controls.remove('zoomControl')
-              map.controls.remove('rulerControl')
-              map.behaviors.disable(['scrollZoom'])
+            const map = new maps.Map(yandexMap, {
+              center: getCenter(marks),
+              zoom: 16
+            })
 
-              marks.forEach((mark) => {
-                map.geoObjects.add(
-                  new maps.Placemark(
-                    mark,
-                    {},
-                    {
-                      iconLayout: 'default#image',
-                      iconImageHref: `${source}/img/pictures/point.svg`,
-                      iconImageSize: POINT_SIZE,
-                      iconImageOffset: [POINT_SIZE[0] / -2, POINT_SIZE[1] / -2]
-                    }
-                  )
+            map.controls.remove('geolocationControl')
+            map.controls.remove('searchControl')
+            map.controls.remove('trafficControl')
+            map.controls.remove('typeSelector')
+            map.controls.remove('fullscreenControl')
+            map.controls.remove('zoomControl')
+            map.controls.remove('rulerControl')
+            map.behaviors.disable(['scrollZoom'])
+
+            marks.forEach((mark) => {
+              map.geoObjects.add(
+                new maps.Placemark(
+                  mark,
+                  {},
+                  {
+                    iconLayout: 'default#image',
+                    iconImageHref: `${SOURCE}/img/pictures/point.svg`,
+                    iconImageSize: POINT_SIZE,
+                    iconImageOffset: [POINT_SIZE[0] / -2, POINT_SIZE[1] / -2]
+                  }
                 )
-              })
-
-              loader?.remove()
+              )
             })
-            .catch((error: string) => {
-              logError(error)
-            })
+          } catch (error) {
+            logError(error as string)
+          } finally {
+            loader?.remove()
+          }
 
           observer.unobserve(yandex)
         }

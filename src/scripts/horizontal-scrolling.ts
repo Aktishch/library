@@ -1,10 +1,10 @@
-import { getData, html, isRu, logError, media } from '@utils'
+import { getData, HTML, IS_RU, logError, MEDIA } from '@utils'
 
 const DATA_SCROLLING = getData('scrolling')
 
 const handleHorizontalError = () => {
   logError(
-    isRu
+    IS_RU
       ? `У ${DATA_SCROLLING} отсутствует дочерний элемент ${DATA_SCROLLING}-horizontal`
       : `The ${DATA_SCROLLING} does not have a ${DATA_SCROLLING}-horizontal child element`
   )
@@ -12,9 +12,9 @@ const handleHorizontalError = () => {
 
 const getBreakpoint = (scrolling: HTMLElement) => {
   const value = scrolling.dataset.breakpoint
-  const breakpoint: number = value && value in media ? media[value] : media.md
+  const breakpoint: number = value && value in MEDIA ? MEDIA[value] : MEDIA.md
 
-  return html.clientWidth >= breakpoint
+  return HTML.clientWidth >= breakpoint
 }
 
 const resizeObserver = new ResizeObserver((entries) => {

@@ -1,4 +1,4 @@
-import { getData, hideScrollbar, isRu, logError, showScrollbar } from '@utils'
+import { getData, hideScrollbar, IS_RU, logError, showScrollbar } from '@utils'
 
 const DATA_COMPARE = getData('compare')
 
@@ -28,7 +28,7 @@ export default (container: Document | HTMLElement = document) => {
 
     if (!before || !change) {
       logError(
-        isRu
+        IS_RU
           ? `У ${DATA_COMPARE} отсутствует дочерний элемент ${DATA_COMPARE}-(before, change)`
           : `The ${DATA_COMPARE} does not have a ${DATA_COMPARE}-(before, change) child element`
       )

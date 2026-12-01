@@ -1,24 +1,24 @@
 import { getTouchDevice } from '@utils/get-touch-device'
-import { html } from '@utils/html'
+import { HTML } from '@utils/html'
 
 const SCROLLBAR_HIDDEN_CLASSNAME = 'overflow-hidden'
 
 export const showScrollbar = () => {
   if (!getTouchDevice()) {
-    html.style.removeProperty('margin-right')
+    HTML.style.removeProperty('margin-right')
   }
 
-  html.classList.remove(SCROLLBAR_HIDDEN_CLASSNAME)
+  HTML.classList.remove(SCROLLBAR_HIDDEN_CLASSNAME)
 }
 
 export const hideScrollbar = () => {
   if (!getTouchDevice()) {
-    const scrollbarWidth = window.innerWidth - html.clientWidth
+    const scrollbarWidth = window.innerWidth - HTML.clientWidth
 
     if (scrollbarWidth > 0) {
-      html.style.marginRight = `${scrollbarWidth}px`
+      HTML.style.marginRight = `${scrollbarWidth}px`
     }
   }
 
-  html.classList.add(SCROLLBAR_HIDDEN_CLASSNAME)
+  HTML.classList.add(SCROLLBAR_HIDDEN_CLASSNAME)
 }

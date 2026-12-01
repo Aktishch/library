@@ -1,12 +1,11 @@
-import { getData, isRu, logError, source } from '@utils'
+import { getData, IS_RU, logError, SOURCE } from '@utils'
 
 const PARSSWORD_VALUE = 'password'
-const DATA_PARSSWORD = getData(PARSSWORD_VALUE)
 const DATA_LABEL = getData('label')
 const DATA_INPUT = getData('input')
 
 const changeTypeInput = (event: Event) => {
-  const password: HTMLButtonElement | null = (event.target as HTMLElement).closest(`[${DATA_PARSSWORD}]`)
+  const password: HTMLButtonElement | null = (event.target as HTMLElement).closest('[data-password]')
 
   if (!password) return
 
@@ -19,7 +18,7 @@ const changeTypeInput = (event: Event) => {
 
   if (!input || !use) {
     logError(
-      isRu
+      IS_RU
         ? `У ${DATA_LABEL} отсутствует дочерний элемент ${DATA_INPUT} или use`
         : `The ${DATA_LABEL} does not have a ${DATA_INPUT} or use child element`
     )
@@ -29,7 +28,7 @@ const changeTypeInput = (event: Event) => {
   const status = input.type === PARSSWORD_VALUE
 
   input.type = status ? 'text' : PARSSWORD_VALUE
-  use.setAttribute('href', status ? `${source}/img/icons.svg#eye-hidden` : `${source}/img/icons.svg#eye-visible`)
+  use.setAttribute('href', status ? `${SOURCE}/img/icons.svg#eye-hidden` : `${SOURCE}/img/icons.svg#eye-visible`)
 }
 
 export default (container: Document | HTMLElement = document) => {

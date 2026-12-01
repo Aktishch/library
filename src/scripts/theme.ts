@@ -1,12 +1,11 @@
-import { COOKIE_EXPIRES_DAYS, getCookie, getData, html, setCookies } from '@utils'
+import { COOKIE_EXPIRES_DAYS, getCookie, HTML, setCookies } from '@utils'
 
-const DATA_THEME = getData('theme')
 const THEME_NAME = 'current_theme'
 const THEME_VALUE = 'dark'
 const THEME_COOKIE = getCookie(THEME_NAME) === THEME_VALUE
 
 export default (container: Document | HTMLElement = document) => {
-  const toggles = container.querySelectorAll<HTMLInputElement>(`*[${DATA_THEME}-toggle]`)
+  const toggles = container.querySelectorAll<HTMLInputElement>('*[data-theme-toggle]')
   const length = toggles.length
 
   const checkToggles = (isChecked: boolean) => {
@@ -18,10 +17,10 @@ export default (container: Document | HTMLElement = document) => {
   }
 
   const setTheme = () => {
-    const isDark = html.dataset.theme === THEME_VALUE
+    const isDark = HTML.dataset.theme === THEME_VALUE
     const value = isDark ? '' : THEME_VALUE
 
-    html.dataset.theme = value
+    HTML.dataset.theme = value
     checkToggles(!isDark)
     setCookies({ name: THEME_NAME, value, path: '/', expires: !isDark ? COOKIE_EXPIRES_DAYS : -1 })
   }
@@ -35,7 +34,7 @@ export default (container: Document | HTMLElement = document) => {
   }
 
   if (THEME_COOKIE) {
-    html.dataset.theme = THEME_VALUE
+    HTML.dataset.theme = THEME_VALUE
     checkToggles(THEME_COOKIE)
   }
 

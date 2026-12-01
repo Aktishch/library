@@ -27,6 +27,6 @@
   .waved-circle {
     animation: waved 1000ms ease forwards;
 
-    @apply absolute block size-10 -translate-1/2 scale-0 rounded-full bg-(--waved-color)/40;
+    @apply absolute block size-10 -translate-1/2 scale-0 rounded-full bg-(--waved-color) opacity-40;
   }
 }

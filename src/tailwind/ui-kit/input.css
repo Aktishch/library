@@ -1,10 +1,9 @@
 @layer components {
   .input {
     --input-color: var(--color-black);
+    --input-padding: calc(var(--input-size) / 4) calc(var(--input-size) / 3);
 
-    padding: calc(var(--input-size) / 4) calc(var(--input-size) / 3);
-
-    @apply block h-(--input-size) w-full rounded-lg border border-solid border-(--input-color) bg-white text-base font-normal text-black transition duration-200;
+    @apply block h-(--input-size) w-full rounded-lg border border-solid border-(--input-color) bg-white p-(--input-padding) text-base font-normal text-black transition duration-200;
 
     &:focus {
       box-shadow: 0 0 0 1px var(--input-color);

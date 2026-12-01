@@ -5,7 +5,7 @@
     "email": "aktishch@gmail.com"
   },
   "description": "application",
-  "version": "9.0",
+  "version": "9.1",
   "type": "module",
   "keywords": ["njk", "tailwind", "ui-kit", "typescript", "vite", "tsconfig", "stylelint", "prettier", "eslint"],
   "private": true,
@@ -17,11 +17,11 @@
   "devDependencies": {
     "@stylistic/stylelint-plugin": "^6.0.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.11",
     "@types/yandex-maps": "^2.1.36",
     "@vituum/vite-plugin-nunjucks": "^2.0.1",
-    "eslint": "^10.15.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
     "jiti": "^2.7.0",
     "meow": "^14.1.0",
@@ -29,13 +29,13 @@
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "stylelint": "^18.1.0",
-    "stylelint-config-recess-order": "^7.10.1",
+    "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-declaration-block-no-ignored-properties": "^3.1.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0",
-    "vite": "^8.3.8",
+    "vite": "^8.4.0",
     "vite-plugin-checker": "^1.1.0",
     "vituum": "^2.0.2"
   },
@@ -43,7 +43,7 @@
     "@fancyapps/ui": "^6.1.15",
     "air-datepicker": "^3.6.0",
     "locomotive-scroll": "^5.1.1",
-    "swiper": "^14.4.0",
+    "swiper": "^14.5.0",
     "vanilla-lazyload": "^19.1.3",
     "ymaps": "^0.2.1"
   }

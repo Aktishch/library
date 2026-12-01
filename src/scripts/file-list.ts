@@ -1,8 +1,6 @@
-import { getData, getValidate, handleFile, isRu, logError, source, uploadFile } from '@utils'
+import { getData, getValidate, handleFile, IS_RU, logError, SOURCE, uploadFile } from '@utils'
 
 const DATA_FILELIST = getData('filelist')
-const DATA_FORM = getData('form')
-const DATA_ERROR = getData('error')
 const DISABLED_CLASSNAMES = ['pointer-events-none', 'opacity-50']
 const LI_CLASSNAMES = ['flex', 'items-center', 'justify-between', 'gap-5']
 
@@ -12,16 +10,16 @@ export default (container: Document | HTMLElement = document) => {
   if (!filelists.length) return
 
   filelists.forEach((filelist) => {
-    const form: HTMLFormElement | null = filelist.closest(`[${DATA_FORM}`)
+    const form: HTMLFormElement | null = filelist.closest('[data-form]')
     const label: HTMLLabelElement | null = filelist.querySelector(`*[${DATA_FILELIST}-label]`)
     const input: HTMLInputElement | null = filelist.querySelector(`*[${DATA_FILELIST}-input]`)
-    const error: HTMLSpanElement | null = filelist.querySelector(`*[${DATA_ERROR}]`)
+    const error: HTMLSpanElement | null = filelist.querySelector('*[data-error]')
     const text: HTMLSpanElement | null = filelist.querySelector(`*[${DATA_FILELIST}-text]`)
     const listing: HTMLUListElement | null = filelist.querySelector(`*[${DATA_FILELIST}-listing]`)
 
     if (!label || !input || !error || !text || !listing) {
       logError(
-        isRu
+        IS_RU
           ? `У ${DATA_FILELIST} отсутствует дочерний элемент ${DATA_FILELIST}-(label, input, error, text, listing)`
           : `The ${DATA_FILELIST} does not have a ${DATA_FILELIST}-(label, input, error, text, listing) child element`
       )
@@ -33,9 +31,9 @@ export default (container: Document | HTMLElement = document) => {
     const size = Number(filelist.dataset.size) || 2
     const maxLength = Number(listing.dataset.filelistListing) || 3
     const message = {
-      default: isRu ? 'Загрузить файлы' : 'Upload files',
-      more: isRu ? 'Загрузить ещё' : 'Upload more',
-      limit: isRu ? `Не больше ${maxLength} файлов` : `No more than ${maxLength} files`
+      default: IS_RU ? 'Загрузить файлы' : 'Upload files',
+      more: IS_RU ? 'Загрузить ещё' : 'Upload more',
+      limit: IS_RU ? `Не больше ${maxLength} файлов` : `No more than ${maxLength} files`
     }
     let data = new DataTransfer()
 
@@ -52,7 +50,7 @@ export default (container: Document | HTMLElement = document) => {
             const { file } = await uploadFile(files[i])
 
             if (!handleFile({ error, file, type, size })) {
-              throw isRu ? 'Файл не прошёл валидацию' : 'File validation failed'
+              throw IS_RU ? 'Файл не прошёл валидацию' : 'File validation failed'
             }
 
             if (data.files.length < maxLength) {
@@ -64,7 +62,7 @@ export default (container: Document | HTMLElement = document) => {
                 <span class="truncate">${file.name}</span>
                 <button class="btn btn-gray text-sm p-1" ${DATA_FILELIST}-remove="${file.name}-${file.size}" data-waved="dark" type="button">
                   <svg class="icon">
-                    <use href="${source}/img/icons.svg#close"></use>
+                    <use href="${SOURCE}/img/icons.svg#close"></use>
                   </svg>
                 </button>
               `

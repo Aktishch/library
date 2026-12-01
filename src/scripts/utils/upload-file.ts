@@ -1,4 +1,4 @@
-import { isRu } from '@utils/is-ru'
+import { IS_RU } from '@utils/is-ru'
 
 interface FileOptions {
   file: File
@@ -10,7 +10,7 @@ export const uploadFile = (file: File) => {
     const reader = new FileReader()
 
     const setError = () => {
-      reject(isRu ? 'Ошибка при загрузке файла' : 'File upload error')
+      reject(IS_RU ? 'Ошибка при загрузке файла' : 'File upload error')
     }
 
     const readFile = () => {

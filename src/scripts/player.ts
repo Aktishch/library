@@ -1,4 +1,4 @@
-import { getData, getTimeFormat, hideScrollbar, isRu, logError, showScrollbar, source } from '@utils'
+import { getData, getTimeFormat, hideScrollbar, IS_RU, logError, showScrollbar, SOURCE } from '@utils'
 
 interface CompositionOptions {
   artist: string
@@ -26,8 +26,6 @@ interface TimingOptions {
 }
 
 const DATA_PLAYER = getData('player')
-const DATA_LOADER = getData('loader')
-const DATA_RANDOM = getData('random')
 const HIDDEN_CLASSNAME = 'hidden'
 const POINTER_CLASSNAME = 'pointer-events-none'
 const OPACITY_CLASSNAME = 'opacity-50'
@@ -39,19 +37,19 @@ const playlist: CompositionOptions[] = [
     song: 'Snuff',
     audio:
       'https://mp3minusovki.com/music/fhvndfjwserjgt/247bab1c312b2335afe3f5c9b496a3d3/01d63b016f64e0739a9e3d2599b6521f.mp3',
-    poster: `${source}/img/pictures/test.jpg`
+    poster: `${SOURCE}/img/pictures/test.jpg`
   },
   {
     artist: 'System of a down',
     song: 'Lonely Day',
     audio: 'https://cdn1.shadam.net/uploads/files/2018-09/1536003683_system-of-a-down-lonely-day.mp3',
-    poster: `${source}/img/pictures/test.jpg`
+    poster: `${SOURCE}/img/pictures/test.jpg`
   },
   {
     artist: 'Scorpions',
     song: 'Slave Me',
     audio: 'https://ruo.morsmusic.org/load/941771577/Scorpions_-_Slave_Me_(musmore.com).mp3',
-    poster: `${source}/img/pictures/test.jpg`
+    poster: `${SOURCE}/img/pictures/test.jpg`
   }
 ]
 
@@ -68,7 +66,7 @@ const playOnlyOne = (event: Event) => {
 }
 
 const handleErrorLoad = () => {
-  logError(isRu ? 'Не удалось загрузить аудио' : 'Failed to load audio')
+  logError(IS_RU ? 'Не удалось загрузить аудио' : 'Failed to load audio')
 }
 
 const createComposition = (composition: CompositionOptions) => {
@@ -78,10 +76,10 @@ const createComposition = (composition: CompositionOptions) => {
   li.innerHTML = `
     <button class="btn btn-primary btn-fade text-4xl rounded-full shrink-0 size-10" ${DATA_PLAYER}-composition data-waved="dark">
       <svg class="loading icon hidden" ${DATA_PLAYER}-loading>
-        <use href="${source}/img/icons.svg#loading"></use>
+        <use href="${SOURCE}/img/icons.svg#loading"></use>
       </svg>
       <svg class="icon" ${DATA_PLAYER}-status>
-        <use href="${source}/img/icons.svg#play"></use>
+        <use href="${SOURCE}/img/icons.svg#play"></use>
       </svg>
     </button>
     <div class="flex flex-col">
@@ -101,7 +99,7 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
   const value = player.dataset.player
 
   if (!value) {
-    logError(isRu ? `У ${DATA_PLAYER} отсутствует значение` : `${DATA_PLAYER} is missing a value`)
+    logError(IS_RU ? `У ${DATA_PLAYER} отсутствует значение` : `${DATA_PLAYER} is missing a value`)
     return
   }
 
@@ -121,7 +119,7 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
     .finally(() => {
       const compositions = player.querySelectorAll<HTMLButtonElement>(`*[${DATA_PLAYER}-composition]`)
       const poster: HTMLImageElement | null = player.querySelector(`*[${DATA_PLAYER}-poster]`)
-      const loader: HTMLDivElement | null = player.querySelector(`*[${DATA_LOADER}]`)
+      const loader: HTMLDivElement | null = player.querySelector('*[data-loader]')
       const artist: HTMLHeadingElement | null = player.querySelector(`*[${DATA_PLAYER}-artist]`)
       const song: HTMLHeadingElement | null = player.querySelector(`*[${DATA_PLAYER}-song]`)
       const audio: HTMLAudioElement | null = player.querySelector(`*[${DATA_PLAYER}-audio]`)
@@ -136,7 +134,7 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
 
       if (!audio || !progress || !range || !play) {
         logError(
-          isRu
+          IS_RU
             ? `У ${DATA_PLAYER} отсутствует дочерний элемент ${DATA_PLAYER}-(audio, progress, range, play)`
             : `The ${DATA_PLAYER} does not have a ${DATA_PLAYER}-(audio, progress, range, play) child element`
         )
@@ -168,7 +166,7 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
           if (loader) {
             if (!response.ok) {
               loader.classList.remove(HIDDEN_CLASSNAME)
-              throw isRu ? 'Путь к изображению указан неверно' : 'The path to the image is incorrect'
+              throw IS_RU ? 'Путь к изображению указан неверно' : 'The path to the image is incorrect'
             }
 
             loader.classList.add(HIDDEN_CLASSNAME)
@@ -212,12 +210,12 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
           if (audio.played) {
             use.setAttribute(
               'href',
-              key === condition.index ? `${source}/img/icons.svg#pause` : `${source}/img/icons.svg#play`
+              key === condition.index ? `${SOURCE}/img/icons.svg#pause` : `${SOURCE}/img/icons.svg#play`
             )
           }
 
           if (audio.paused) {
-            use.setAttribute('href', `${source}/img/icons.svg#play`)
+            use.setAttribute('href', `${SOURCE}/img/icons.svg#play`)
           }
         })
       }
@@ -228,19 +226,19 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
             logError(error)
           })
 
-          use?.setAttribute('href', `${source}/img/icons.svg#pause`)
+          use?.setAttribute('href', `${SOURCE}/img/icons.svg#pause`)
           setCurrentComposition()
           condition.status = true
         } else {
           audio.pause()
-          use?.setAttribute('href', `${source}/img/icons.svg#play`)
+          use?.setAttribute('href', `${SOURCE}/img/icons.svg#play`)
           setCurrentComposition()
           condition.status = false
         }
       }
 
       const setRandom = () => {
-        if (player.hasAttribute(DATA_RANDOM)) {
+        if (player.hasAttribute('data-random')) {
           condition.index = Math.floor(Math.random() * playlist.length)
         }
       }
@@ -375,7 +373,7 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
       }
 
       const pauseAudio = () => {
-        use?.setAttribute('href', `${source}/img/icons.svg#play`)
+        use?.setAttribute('href', `${SOURCE}/img/icons.svg#play`)
         setCurrentComposition()
       }
 
@@ -387,10 +385,10 @@ const initPlayer = ({ container, playlist }: PlayerOptions) => {
 
         if (condition.muted) {
           status?.classList.add(OPACITY_CLASSNAME)
-          use?.setAttribute('href', `${source}/img/icons.svg#volume-off`)
+          use?.setAttribute('href', `${SOURCE}/img/icons.svg#volume-off`)
         } else {
           status?.classList.remove(OPACITY_CLASSNAME)
-          use?.setAttribute('href', `${source}/img/icons.svg#volume-on`)
+          use?.setAttribute('href', `${SOURCE}/img/icons.svg#volume-on`)
         }
 
         audio.muted = condition.muted

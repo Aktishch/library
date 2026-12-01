@@ -1,11 +1,7 @@
-import { getData } from '@utils'
-
-const DATA_INPUT = getData('input')
-
 const onInput = (event: Event) => {
   const input = event.target as HTMLInputElement
 
-  switch (input.getAttribute(DATA_INPUT)) {
+  switch (input.getAttribute('data-input')) {
     case 'text': {
       const regExp = /[0-9.,!@№#$%^&*()\-=_+`~{}[\]\\/?<>|'"]/g
 

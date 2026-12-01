@@ -1,5 +1,5 @@
 import { dialog, getDialogSrc } from '@scripts/fancybox'
-import { getData, getValidate, logError } from '@utils'
+import { getData, getValidate, IS_LOCALHOST, logError } from '@utils'
 
 const DATA_FORM = getData('form')
 const SUBMIT_BUTTON = 'button[type="submit"]'
@@ -62,22 +62,28 @@ const submitHandler = async (event: Event) => {
           submitBtn.disabled = true
           dialog.notClosing(getDialogSrc('preloader'))
 
-          await fetch(REQUEST_URL, {
-            method: 'POST',
-            body: formData
-          })
-            .then((response): Promise<{ status: boolean }> => {
-              return response.json()
+          try {
+            const response = await fetch(REQUEST_URL, {
+              method: 'POST',
+              body: formData
             })
-            .then(({ status }) => {
-              dialog.close()
-              dialog.open(status ? getDialogSrc('success') : getDialogSrc('error'))
-              form.reset()
-              submitBtn.disabled = false
-            })
-            .catch((error: string) => {
-              logError(error)
-            })
+
+            if (!IS_LOCALHOST && !response.ok) {
+              throw `${response.status} ${response.statusText}`
+            }
+
+            const { status }: { status: boolean } = IS_LOCALHOST ? { status: true } : await response.json()
+
+            dialog.close()
+            dialog.open(status ? getDialogSrc('success') : getDialogSrc('error'))
+            form.reset()
+          } catch (error) {
+            dialog.close()
+            dialog.open(getDialogSrc('error'))
+            logError(error as string)
+          } finally {
+            submitBtn.disabled = false
+          }
 
           break
         }
@@ -85,19 +91,20 @@ const submitHandler = async (event: Event) => {
         case 'avatar': {
           dialog.notClosing(getDialogSrc('preloader'))
 
-          await fetch(REQUEST_URL, {
-            method: 'POST',
-            body: formData
-          })
-            .then((response) => {
-              response.text()
+          try {
+            const response = await fetch(REQUEST_URL, {
+              method: 'POST',
+              body: formData
             })
-            .then(() => {
-              dialog.close()
-            })
-            .catch((error: string) => {
-              logError(error)
-            })
+
+            if (!IS_LOCALHOST && !response.ok) {
+              throw `${response.status} ${response.statusText}`
+            }
+          } catch (error) {
+            logError(error as string)
+          } finally {
+            dialog.close()
+          }
 
           break
         }

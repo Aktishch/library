@@ -1,4 +1,4 @@
-import { getData, hideScrollbar, isRu, logError, showScrollbar } from '@utils'
+import { getData, hideScrollbar, IS_RU, logError, showScrollbar } from '@utils'
 
 interface Coordinates {
   top: number
@@ -16,7 +16,7 @@ export default (container: Document | HTMLElement = document) => {
     const value = draggable.dataset.draggable
 
     if (!value) {
-      logError(isRu ? `У ${DATA_DRAGGABLE} отсутствует значение` : `${DATA_DRAGGABLE} is missing a value`)
+      logError(IS_RU ? `У ${DATA_DRAGGABLE} отсутствует значение` : `${DATA_DRAGGABLE} is missing a value`)
       return
     }
 

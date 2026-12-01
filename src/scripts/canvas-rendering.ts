@@ -1,9 +1,9 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_RENDERING = getData('rendering')
 
 const handleImageError = () => {
-  logError(isRu ? 'Не удалось загрузить изображение' : `Couldn't upload image`)
+  logError(IS_RU ? 'Не удалось загрузить изображение' : `Couldn't upload image`)
 }
 
 export default (container: Document | HTMLElement = document) => {
@@ -21,7 +21,7 @@ export default (container: Document | HTMLElement = document) => {
 
     if (!context || !src) {
       logError(
-        isRu
+        IS_RU
           ? 'Не удалось представить контекст рендеринга для элемента'
           : 'Failed to provide a rendering context for the element'
       )

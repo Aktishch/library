@@ -1,4 +1,4 @@
-import { getData, getTimeFormat, isRu, logError, source } from '@utils'
+import { getData, getTimeFormat, IS_RU, logError, SOURCE } from '@utils'
 
 const DATA_TIMER = getData('timer')
 
@@ -14,7 +14,7 @@ export default (container: Document | HTMLElement = document) => {
 
   if (!stopwatch || !units || !turn || !reset) {
     logError(
-      isRu
+      IS_RU
         ? `У ${DATA_TIMER} отсутствует дочерний элемент ${DATA_TIMER}-(stopwatch, units, turn, reset)`
         : `The ${DATA_TIMER} does not have a ${DATA_TIMER}-(stopwatch, units, turn, reset) child element`
     )
@@ -35,7 +35,7 @@ export default (container: Document | HTMLElement = document) => {
     hours = 0
     steps = 0
     units.innerText = '00:00:00'
-    use?.setAttribute('href', `${source}/img/icons.svg#play`)
+    use?.setAttribute('href', `${SOURCE}/img/icons.svg#play`)
     stopwatch.style.transform = 'rotate(0deg)'
   }
 
@@ -64,10 +64,10 @@ export default (container: Document | HTMLElement = document) => {
   const setActive = () => {
     if (active) {
       active = false
-      use?.setAttribute('href', `${source}/img/icons.svg#play`)
+      use?.setAttribute('href', `${SOURCE}/img/icons.svg#play`)
     } else {
       active = true
-      use?.setAttribute('href', `${source}/img/icons.svg#pause`)
+      use?.setAttribute('href', `${SOURCE}/img/icons.svg#pause`)
       setTime()
     }
   }

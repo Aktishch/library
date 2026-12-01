@@ -1,3 +1,3 @@
-import { html } from '@utils/html'
+import { HTML } from '@utils/html'
 
-export const source = html.dataset.source || ''
+export const SOURCE = HTML.dataset.source || ''

@@ -3,7 +3,7 @@ import { initCalendar } from '@scripts/air-datepicker'
 import imagePreview from '@scripts/image-preview'
 import lazyLoad from '@scripts/lazy-load'
 import { setStateSubmitBtn } from '@scripts/submit-handler'
-import { getData, getTouchDevice, hostname, source } from '@utils'
+import { getData, getTouchDevice, IS_LOCALHOST, SOURCE } from '@utils'
 
 type Callback = ((container: HTMLElement | undefined) => void) | undefined
 
@@ -11,7 +11,7 @@ Fancybox.getDefaults().placeFocusBack = false
 Fancybox.getDefaults().closeButtonTpl = `
   <button class="btn btn-white btn-fill absolute top-2 right-2 text-black rounded-full shadow-md size-8" data-fancybox-close data-waved="dark">
     <svg class="icon">
-      <use href="${source}/img/icons.svg#close"></use>
+      <use href="${SOURCE}/img/icons.svg#close"></use>
     </svg>
   </button>
 `
@@ -37,7 +37,7 @@ const updateLoad = () => {
 }
 
 export const getDialogSrc = (name: string) => {
-  return hostname === 'localhost' ? `/dialogs/${name}.html` : `/dialogs/${name}.php`
+  return IS_LOCALHOST ? `/dialogs/${name}.html` : `/dialogs/${name}.php`
 }
 
 export const dialog = {

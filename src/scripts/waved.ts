@@ -1,16 +1,15 @@
-import { getData, getTouchDevice } from '@utils'
+import { getTouchDevice } from '@utils'
 
 interface WavedOptions {
   clientY: number
   clientX: number
 }
 
-const DATA_WAVED = getData('waved')
 const WAVED_CLASSNAME = 'waved'
 const WAVED_CIRCLE_CLASSNAME = 'waved-circle'
 
 const setWaved = (event: Event) => {
-  const item: HTMLElement | null = (event.target as HTMLElement).closest(`[${DATA_WAVED}]`)
+  const item: HTMLElement | null = (event.target as HTMLElement).closest('[data-waved]')
 
   if (!item) return
 

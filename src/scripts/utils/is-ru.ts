@@ -1,3 +1,3 @@
-import { html } from '@utils/html'
+import { HTML } from '@utils/html'
 
-export const isRu = html.lang.toLowerCase().startsWith('ru')
+export const IS_RU = HTML.lang.toLowerCase().startsWith('ru')

@@ -1,1 +1,1 @@
-export const html = document.documentElement
+export const HTML = document.documentElement

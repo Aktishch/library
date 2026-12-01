@@ -1,4 +1,4 @@
-import { COOKIE_EXPIRES_DAYS, getCookie, getData, getTouchDevice, html, isRu, logError, setCookies } from '@utils'
+import { COOKIE_EXPIRES_DAYS, getCookie, getData, getTouchDevice, HTML, IS_RU, logError, setCookies } from '@utils'
 
 const PALETTE_NAME = 'palette'
 const DATA_PALETTE = getData(PALETTE_NAME)
@@ -7,7 +7,7 @@ const PALETTE_COLORS: Record<string, string> = JSON.parse(COOKIE_VALUE || '{}')
 
 const handleElementsError = () => {
   logError(
-    isRu
+    IS_RU
       ? `У ${DATA_PALETTE} отсутствует дочерний элемент ${DATA_PALETTE}-(input, button)`
       : `The ${DATA_PALETTE} does not have a ${DATA_PALETTE}-(input, button) child element`
   )
@@ -54,7 +54,7 @@ export default (container: Document | HTMLElement = document) => {
           }
 
           input.value = value
-          html.style.removeProperty(`--color-${name}`)
+          HTML.style.removeProperty(`--color-${name}`)
           savePaletteCookie(false)
         })
       }
@@ -63,7 +63,7 @@ export default (container: Document | HTMLElement = document) => {
 
   if (Object.keys(PALETTE_COLORS).length) {
     for (const key in PALETTE_COLORS) {
-      html.style.setProperty(`--color-${key}`, PALETTE_COLORS[key])
+      HTML.style.setProperty(`--color-${key}`, PALETTE_COLORS[key])
     }
   }
 
@@ -86,7 +86,7 @@ export default (container: Document | HTMLElement = document) => {
         const hex = input.value
 
         PALETTE_COLORS[name] = hex
-        html.style.setProperty(`--color-${name}`, hex)
+        HTML.style.setProperty(`--color-${name}`, hex)
         savePaletteCookie()
       }
 
@@ -96,7 +96,7 @@ export default (container: Document | HTMLElement = document) => {
         }
 
         input.value = value
-        html.style.removeProperty(`--color-${name}`)
+        HTML.style.removeProperty(`--color-${name}`)
         savePaletteCookie()
       }
 

@@ -1,7 +1,6 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_LISTING = getData('listing')
-const DATA_ANIM = getData('anim')
 const HIDDEN_CLASSNAME = 'hidden'
 
 export default (container: Document | HTMLElement = document) => {
@@ -14,7 +13,7 @@ export default (container: Document | HTMLElement = document) => {
 
     if (!show) {
       logError(
-        isRu
+        IS_RU
           ? `У ${DATA_LISTING} отсутствует дочерний элемент ${DATA_LISTING}-show`
           : `The ${DATA_LISTING} does not have a ${DATA_LISTING}-show child element`
       )
@@ -31,7 +30,7 @@ export default (container: Document | HTMLElement = document) => {
         const item = items[i]
 
         if (item) {
-          if (item.hasAttribute(DATA_ANIM)) {
+          if (item.hasAttribute('data-anim')) {
             item.dataset.anim = 'show'
           }
 

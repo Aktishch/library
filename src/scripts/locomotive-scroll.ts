@@ -1,4 +1,4 @@
-import { getTouchDevice, html } from '@utils'
+import { getTouchDevice, HTML } from '@utils'
 import LocomotiveScroll from 'locomotive-scroll'
 
 export default () => {
@@ -7,7 +7,7 @@ export default () => {
   new LocomotiveScroll({
     lenisOptions: {
       wrapper: window,
-      content: html,
+      content: HTML,
       lerp: 0.5,
       duration: 3,
       orientation: 'vertical',

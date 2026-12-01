@@ -1,10 +1,9 @@
-import { getData, getScrollPosition } from '@utils'
+import { getScrollPosition } from '@utils'
 
-const DATA_HEADER = getData('header')
 const TRANSLATE_CLASSNAME = 'sm:-translate-y-full'
 
 export default (container: Document | HTMLElement = document) => {
-  const header: HTMLElement | null = container.querySelector(`*[${DATA_HEADER}]`)
+  const header: HTMLElement | null = container.querySelector('*[data-header]')
 
   if (!header) return
 

@@ -1,32 +1,28 @@
-import { getData } from '@utils/get-data'
-import { isRu } from '@utils/is-ru'
+import { IS_RU } from '@utils/is-ru'
 
-const DATA_LABEL = getData('label')
-const DATA_INPUT = getData('input')
-const DATA_ERROR = getData('error')
 const INPUT_ERROR_CLASSNAME = 'input-red!'
 const ERROR_VISIBLE_CLASSNAMES = ['invisible', 'opacity-0']
 const ERROR_MESSAGE = {
-  default: isRu ? 'Заполните это поле' : 'Fill in this field',
-  tel: isRu ? 'Введите корректный номер' : 'Enter the correct number',
-  email: isRu ? 'Введите корректный адрес' : 'Enter the correct address',
-  login: isRu ? 'Неверный логин' : 'Invalid username',
-  password: isRu ? 'Неверный пароль' : 'Invalid password',
-  select: isRu ? 'Выберите вариант' : 'Choose an option',
-  description: isRu ? 'Введите не менее 10 символов' : 'Enter at least 10 characters',
-  file: isRu ? 'Загрузите файл' : 'Upload the file'
+  default: IS_RU ? 'Заполните это поле' : 'Fill in this field',
+  tel: IS_RU ? 'Введите корректный номер' : 'Enter the correct number',
+  email: IS_RU ? 'Введите корректный адрес' : 'Enter the correct address',
+  login: IS_RU ? 'Неверный логин' : 'Invalid username',
+  password: IS_RU ? 'Неверный пароль' : 'Invalid password',
+  select: IS_RU ? 'Выберите вариант' : 'Choose an option',
+  description: IS_RU ? 'Введите не менее 10 символов' : 'Enter at least 10 characters',
+  file: IS_RU ? 'Загрузите файл' : 'Upload the file'
 }
 
 export const getValidate = (form: HTMLFormElement) => {
-  const labels = form.querySelectorAll<HTMLLabelElement | HTMLDivElement>(`*[${DATA_LABEL}]`)
+  const labels = form.querySelectorAll<HTMLLabelElement | HTMLDivElement>('*[data-label]')
   let isValid = true
   let firstInvalidInput: HTMLInputElement | null = null
 
   if (!labels.length) return isValid
 
   labels.forEach((label) => {
-    const input: HTMLInputElement | null = label.querySelector(`*[${DATA_INPUT}]`)
-    const error: HTMLSpanElement | null = label.querySelector(`*[${DATA_ERROR}]`)
+    const input: HTMLInputElement | null = label.querySelector('*[data-input]')
+    const error: HTMLSpanElement | null = label.querySelector('*[data-error]')
 
     if (!input || !error) return
 
@@ -64,7 +60,7 @@ export const getValidate = (form: HTMLFormElement) => {
 
     input.removeEventListener('input', handleInput)
 
-    if (input.type !== 'file' && !input.value.length) {
+    if (!input.value.length && input.type !== 'file') {
       showError()
       input.addEventListener('input', handleInput)
       return

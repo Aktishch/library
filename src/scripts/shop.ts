@@ -1,4 +1,4 @@
-import { getData, source } from '@utils'
+import { getData, SOURCE } from '@utils'
 
 const DATA_SHOP = getData('shop')
 const DATA_PRODUCT = getData('product')
@@ -54,7 +54,7 @@ export default (container: Document | HTMLElement = document) => {
     div.style.left = `${clientX}px`
     div.innerHTML = `
       <svg class="icon text-second">
-        <use href="${source}/img/icons.svg#basket"></use>
+        <use href="${SOURCE}/img/icons.svg#basket"></use>
       </svg>
     `
     body.appendChild(div)

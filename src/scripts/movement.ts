@@ -1,7 +1,8 @@
 import { getData, getTouchDevice } from '@utils'
 
-const DATA_MOVEMENT = getData('movement')
-const MOVEMENT_CLASSNAME = 'movement'
+const MOVEMENT_VALUE = 'movement'
+const DATA_MOVEMENT = getData(MOVEMENT_VALUE)
+const MOVEMENT_CLASSNAME = MOVEMENT_VALUE
 
 const setMovement = (event: MouseEvent) => {
   const movement: HTMLElement | null = (event.target as HTMLElement).closest(`[${DATA_MOVEMENT}]`)

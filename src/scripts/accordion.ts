@@ -1,4 +1,4 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_ACCORDION = getData('accordion')
 const DATA_CLOSE = getData('close')
@@ -20,7 +20,7 @@ export default (container: Document | HTMLElement = document) => {
     const setHeightContent = (transition = true) => {
       if (!content) {
         logError(
-          isRu
+          IS_RU
             ? `У ${DATA_ACCORDION} отсутствует дочерний элемент ${DATA_ACCORDION}-content`
             : `The ${DATA_ACCORDION} does not have a ${DATA_ACCORDION}-content child element`
         )

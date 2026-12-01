@@ -1,11 +1,8 @@
-import { getData } from '@utils'
-
-const DATA_ANIM = getData('anim')
 const REPEAT_ANIMATION = true
 const SHOW_VALUE = 'show'
 
 export default (container: Document | HTMLElement = document) => {
-  const items = container.querySelectorAll<HTMLElement>(`*[${DATA_ANIM}]`)
+  const items = container.querySelectorAll<HTMLElement>('*[data-anim]')
 
   if (!items.length) return
 

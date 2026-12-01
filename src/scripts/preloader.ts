@@ -1,4 +1,4 @@
-import { getData, hideScrollbar, isRu, logError, showScrollbar } from '@utils'
+import { getData, hideScrollbar, IS_RU, logError, showScrollbar } from '@utils'
 
 const DATA_PRELOADER = getData('preloader')
 const VISIBLE_CLASSNAMES = ['invisible', 'opacity-0']
@@ -15,18 +15,18 @@ const loadTimePreloader = (preloader: HTMLElement | null) => {
         resolve(preloader)
       }, DURATION)
     } else {
-      reject(isRu ? `${DATA_PRELOADER} не был найден` : `${DATA_PRELOADER} was not found`)
+      reject(IS_RU ? `${DATA_PRELOADER} не был найден` : `${DATA_PRELOADER} was not found`)
     }
   })
 }
 
 export default async (container: Document | HTMLElement = document) => {
-  await loadTimePreloader(container.querySelector(`*[${DATA_PRELOADER}]`))
-    .then((preloader) => {
-      showScrollbar()
-      preloader.remove()
-    })
-    .catch((error: string) => {
-      logError(error)
-    })
+  try {
+    const preloader = await loadTimePreloader(container.querySelector(`[${DATA_PRELOADER}]`))
+
+    showScrollbar()
+    preloader.remove()
+  } catch (error) {
+    logError(error as string)
+  }
 }

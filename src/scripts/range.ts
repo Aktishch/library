@@ -1,4 +1,4 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 interface BubbleOptions {
   size: number
@@ -14,7 +14,7 @@ const LAST = 1
 
 const handleElementsError = () => {
   logError(
-    isRu
+    IS_RU
       ? `У ${DATA_RANGE} отсутствует дочерний элемент ${DATA_RANGE}-(output, input, progress, bubble)`
       : `The ${DATA_RANGE} does not have a ${DATA_RANGE}-(output, input, progress, bubble) child element`
   )

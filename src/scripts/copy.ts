@@ -1,4 +1,4 @@
-import { getData, isRu, logError } from '@utils'
+import { getData, IS_RU, logError } from '@utils'
 
 const DATA_COPY = getData('copy')
 const VISIBLE_CLASSNAMES = ['invisible', 'opacity-0']
@@ -12,7 +12,7 @@ const setCopy = async (event: Event) => {
 
   if (!copy) return
 
-  const result: HTMLSpanElement | null = copy.querySelector(`[${DATA_COPY}-result]`)
+  const result: HTMLSpanElement | null = copy.querySelector(`*[${DATA_COPY}-result]`)
   const text = copy.dataset.copy
 
   if (!text) return
@@ -21,7 +21,7 @@ const setCopy = async (event: Event) => {
 
   try {
     if (!clipboard) {
-      throw isRu
+      throw IS_RU
         ? 'API буфера обмена не поддерживается или отсутствует защищенный контекст (HTTPS)'
         : 'Clipboard API not supported or secure context (HTTPS) is missing'
     }

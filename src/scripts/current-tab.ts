@@ -1,4 +1,4 @@
-import { isRu } from '@utils'
+import { IS_RU } from '@utils'
 
 export default (container: Document | HTMLElement = document) => {
   const title = container.querySelector('title')
@@ -18,7 +18,7 @@ export default (container: Document | HTMLElement = document) => {
     clearTimer()
 
     timeOut = setTimeout(() => {
-      title.innerText = isRu ? 'Вы покинули страницу' : 'You have left the page'
+      title.innerText = IS_RU ? 'Вы покинули страницу' : 'You have left the page'
     }, 5000)
   }
 

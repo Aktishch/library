@@ -1,9 +1,5 @@
-import { getData } from '@utils'
-
-const DATA_TEXT = getData('text')
-
 export default (container: Document | HTMLElement = document) => {
-  const texts = container.querySelectorAll<HTMLElement>(`*[${DATA_TEXT}]`)
+  const texts = container.querySelectorAll<HTMLElement>('*[data-text]')
 
   if (!texts.length) return
 
