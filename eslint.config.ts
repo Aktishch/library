@@ -1,5 +1,5 @@
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
-import { defineConfig } from 'eslint/config'
+import { Config, defineConfig } from 'eslint/config'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
@@ -18,4 +18,4 @@ export default defineConfig([
     }
   },
   eslintPluginPrettierRecommended
-])
+]) satisfies Config[]
