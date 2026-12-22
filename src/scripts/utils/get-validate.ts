@@ -1,4 +1,5 @@
 import { IS_RU } from '@utils/is-ru'
+import { logWarn } from '@utils/log'
 
 const INPUT_ERROR_CLASSNAME = 'input-red!'
 const ERROR_VISIBLE_CLASSNAMES = ['invisible', 'opacity-0']
@@ -13,7 +14,7 @@ const ERROR_MESSAGE = {
   file: IS_RU ? 'Загрузите файл' : 'Upload the file'
 }
 
-export const getValidate = (form: HTMLFormElement) => {
+export const getValidate = (form: HTMLFormElement, warn = true) => {
   const labels = form.querySelectorAll<HTMLLabelElement | HTMLDivElement>('*[data-label]')
   let isValid = true
   let firstInvalidInput: HTMLInputElement | null = null
@@ -29,14 +30,18 @@ export const getValidate = (form: HTMLFormElement) => {
     let invalidInput = false
 
     const showError = (message = ERROR_MESSAGE.default) => {
-      invalidInput = true
-      input.classList.add(INPUT_ERROR_CLASSNAME)
-      error.classList.remove(...ERROR_VISIBLE_CLASSNAMES)
-      error.innerText = message
       isValid = false
+      invalidInput = true
 
       if (!firstInvalidInput) {
         firstInvalidInput = input
+      }
+
+      if (warn) {
+        input.classList.add(INPUT_ERROR_CLASSNAME)
+        error.classList.remove(...ERROR_VISIBLE_CLASSNAMES)
+        error.innerText = message
+        logWarn(`input ${input.name}: ${message}`)
       }
     }
 
@@ -155,7 +160,7 @@ export const getValidate = (form: HTMLFormElement) => {
     }
   })
 
-  if (firstInvalidInput) {
+  if (warn && firstInvalidInput) {
     ;(firstInvalidInput as HTMLInputElement).focus()
   }
 

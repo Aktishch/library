@@ -1,4 +1,5 @@
 import { IS_RU } from '@utils/is-ru'
+import { logWarn } from '@utils/log'
 
 interface HandlerOptions {
   file: File
@@ -35,12 +36,14 @@ export const handleFile = ({ file, error, type, size }: HandlerOptions) => {
   if (!allowedTypes.includes(file.type)) {
     error.classList.remove(...ERROR_VISIBLE_CLASSNAMES)
     error.innerText = errorMessage.type
+    logWarn(errorMessage.type)
     return false
   }
 
   if (file.size > maxSize) {
     error.classList.remove(...ERROR_VISIBLE_CLASSNAMES)
     error.innerText = errorMessage.size
+    logWarn(errorMessage.size)
     return false
   }
 

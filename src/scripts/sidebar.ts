@@ -1,4 +1,4 @@
-import { getData, hideScrollbar, HTML, IS_RU, logError, MEDIA, showScrollbar } from '@utils'
+import { getBreakpoint, getData, hideScrollbar, HTML, IS_RU, logError, showScrollbar } from '@utils'
 
 const DATA_SIDEBAR = getData('sidebar')
 const DATA_OPEN = getData('open')
@@ -22,14 +22,15 @@ const resizeObserver = new ResizeObserver((entries) => {
 
   entries.forEach((entry) => {
     const sidebar = entry.target as HTMLDivElement
-    const value = sidebar.dataset.breakpoint
-    const breakpoint: number = value && value in MEDIA ? MEDIA[value] : MEDIA.lg
+    const breakpoint = getBreakpoint(sidebar)
 
-    window.requestAnimationFrame(() => {
-      if (HTML.clientWidth >= breakpoint) {
-        closeSidebar(sidebar)
-      }
-    })
+    if (breakpoint) {
+      window.requestAnimationFrame(() => {
+        if (HTML.clientWidth >= breakpoint) {
+          closeSidebar(sidebar)
+        }
+      })
+    }
   })
 })
 

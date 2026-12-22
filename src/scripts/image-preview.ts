@@ -23,8 +23,8 @@ export default (container: Document | HTMLElement = document) => {
     if (!drag || !image || !remove || !label || !input || !error) {
       logError(
         IS_RU
-          ? `У ${DATA_PREVIEW} отсутствует дочерний элемент ${DATA_PREVIEW}-(drag, image, remove, label, input, error)`
-          : `The ${DATA_PREVIEW} does not have a ${DATA_PREVIEW}-(drag, image, remove, label, input, error) child element`
+          ? `У ${DATA_PREVIEW} отсутствует дочерний элемент ${DATA_PREVIEW}-(drag, image, remove, label, input) или data-error`
+          : `The ${DATA_PREVIEW} does not have a ${DATA_PREVIEW}-(drag, image, remove, label, input) or a data-error child element`
       )
       return
     }
@@ -129,7 +129,7 @@ export default (container: Document | HTMLElement = document) => {
 
       const form = event.target as HTMLFormElement
 
-      if (getValidate(form) && form.dataset.form !== AVATAR_VALUE) {
+      if (getValidate(form, false) && form.dataset.form !== AVATAR_VALUE) {
         setDefaultState(false)
       }
     }

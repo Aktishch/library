@@ -20,8 +20,8 @@ export default (container: Document | HTMLElement = document) => {
     if (!label || !input || !error || !text || !listing) {
       logError(
         IS_RU
-          ? `У ${DATA_FILELIST} отсутствует дочерний элемент ${DATA_FILELIST}-(label, input, error, text, listing)`
-          : `The ${DATA_FILELIST} does not have a ${DATA_FILELIST}-(label, input, error, text, listing) child element`
+          ? `У ${DATA_FILELIST} отсутствует дочерний элемент ${DATA_FILELIST}-(label, input, text, listing) или data-error`
+          : `The ${DATA_FILELIST} does not have a ${DATA_FILELIST}-(label, input, text, listing) or a data-error child element`
       )
       return
     }
@@ -114,7 +114,7 @@ export default (container: Document | HTMLElement = document) => {
     const resetFileList = (event: Event) => {
       event.preventDefault()
 
-      if (getValidate(event.target as HTMLFormElement)) {
+      if (getValidate(event.target as HTMLFormElement, false)) {
         label.classList.remove(...DISABLED_CLASSNAMES)
         text.textContent = message.default
         listing.innerHTML = ''

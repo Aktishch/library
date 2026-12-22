@@ -1,4 +1,4 @@
-import { getData, HTML, IS_RU, logError, MEDIA } from '@utils'
+import { getBreakpoint, getData, HTML, IS_RU, logError } from '@utils'
 
 const DATA_SCROLLING = getData('scrolling')
 
@@ -10,11 +10,10 @@ const handleHorizontalError = () => {
   )
 }
 
-const getBreakpoint = (scrolling: HTMLElement) => {
-  const value = scrolling.dataset.breakpoint
-  const breakpoint: number = value && value in MEDIA ? MEDIA[value] : MEDIA.md
+const getClientWidth = (scrolling: HTMLElement) => {
+  const breakpoint = getBreakpoint(scrolling)
 
-  return HTML.clientWidth >= breakpoint
+  return breakpoint ? HTML.clientWidth >= breakpoint : true
 }
 
 const resizeObserver = new ResizeObserver((entries) => {
@@ -30,7 +29,7 @@ const resizeObserver = new ResizeObserver((entries) => {
     }
 
     window.requestAnimationFrame(() => {
-      if (getBreakpoint(scrolling)) {
+      if (getClientWidth(scrolling)) {
         scrolling.style.height = `${horizontal.scrollWidth - horizontal.clientWidth + window.innerHeight}px`
       } else {
         scrolling.style.removeProperty('height')
@@ -56,23 +55,27 @@ export default (container: Document | HTMLElement = document) => {
     let isIntersecting = false
 
     const handleScroll = () => {
-      if (!isIntersecting || !getBreakpoint(scrolling)) return
+      if (!images.length) return
 
-      const maxScroll = horizontal.scrollWidth - horizontal.clientWidth
+      if (!isIntersecting || !getClientWidth(scrolling)) {
+        images.forEach((image) => {
+          image.style.removeProperty('transform')
+        })
+      } else {
+        const maxScroll = horizontal.scrollWidth - horizontal.clientWidth
 
-      window.requestAnimationFrame(() => {
-        horizontal.scrollLeft = -scrolling.getBoundingClientRect().top
+        window.requestAnimationFrame(() => {
+          horizontal.scrollLeft = -scrolling.getBoundingClientRect().top
 
-        if (maxScroll > 0) {
-          const moving = (horizontal.scrollLeft / maxScroll) * 10
+          if (maxScroll > 0) {
+            const moving = (horizontal.scrollLeft / maxScroll) * 10
 
-          if (images.length) {
             images.forEach((image) => {
               image.style.transform = `scale(1.5) translateX(-${moving}%)`
             })
           }
-        }
-      })
+        })
+      }
     }
 
     const observer = new IntersectionObserver(

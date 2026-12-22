@@ -9,7 +9,7 @@ type Callback = ((container: HTMLElement | undefined) => void) | undefined
 
 Fancybox.getDefaults().placeFocusBack = false
 Fancybox.getDefaults().closeButtonTpl = `
-  <button class="btn btn-white btn-fill absolute top-2 right-2 text-black rounded-full shadow-md size-8" data-fancybox-close data-waved="dark">
+  <button class="btn btn-white btn-fill absolute top-2 right-2 z-10 text-black rounded-full shadow-md size-8" data-fancybox-close data-waved="dark">
     <svg class="icon">
       <use href="${SOURCE}/img/icons.svg#close"></use>
     </svg>

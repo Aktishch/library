@@ -10,19 +10,19 @@ export const uploadFile = (file: File) => {
     const reader = new FileReader()
 
     const setError = () => {
-      reject(IS_RU ? 'Ошибка при загрузке файла' : 'File upload error')
+      reject(new Error(IS_RU ? 'Ошибка при загрузке файла' : 'File upload error'))
     }
 
     const readFile = () => {
-      if (reader.result) {
-        resolve({ file, url: reader.result.toString() })
+      if (typeof reader.result === 'string') {
+        resolve({ file, url: reader.result })
       } else {
         setError()
       }
     }
 
-    reader.addEventListener('load', readFile)
-    reader.addEventListener('error', setError)
+    reader.addEventListener('load', readFile, { once: true })
+    reader.addEventListener('error', setError, { once: true })
     reader.readAsDataURL(file)
   })
 }

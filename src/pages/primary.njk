@@ -130,14 +130,14 @@
 {# Горизорнтальный скролл #}
 
 <section class="bg-white dark:bg-black" data-scrolling data-breakpoint="md">
-  <div class="wrapper flex flex-col items-start pb-0 mb-5 sm:md-10">
+  <div class="wrapper flex flex-col items-start pb-0 mb-5 sm:mb-10">
     {{ subtitle(text = 'Horizontal scroll', className = 'transition-[opacity,translate] duration-500 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10', data = 'data-anim data-movement="blend"') }}
   </div>
   <div class="wrapper flex gap-5 md:gap-10 md:sticky md:top-40 overflow-x-auto md:overflow-x-hidden pt-0" data-scrolling-horizontal>
     {% for i in range(0, 6) %}
     <a class="aspect-video relative bg-grey dark:bg-dark rounded-3xl overflow-hidden shadow-md shrink-0 w-80 md:w-200" data-media data-movement="light" data-fancybox="horizontal" href="/img/pictures/test.jpg" draggable="false">
       {{ loader() }}
-      {{ image(src = '', className = 'media rounded-inherit', data = 'data-lazy data-src="/img/pictures/test-gray.jpg"') }}
+      {{ image(src = '', className = 'media rounded-inherit', data = 'data-scrolling-image data-lazy data-src="/img/pictures/test-gray.jpg"') }}
     </a>
     {% endfor %}
   </div>
@@ -274,7 +274,7 @@
       <h4 class="font-alt font-semibold text-3xl md:text-5xl mb-5">
         Slider slide
       </h4>
-      <p class="font-semibold text-base md:text-lg mb-5 md:md-10">
+      <p class="font-semibold text-base md:text-lg mb-5 md:mb-10">
         Lorem ipsum dolor sit amet, consectetur adipisicing elit. In minus dolor magnam! Tenetur quam maiores vel vero iste aperiam dolores ipsa, quae autem sunt quo quia omnis commodi, impedit recusandae.
         Lorem ipsum dolor sit amet, consectetur adipisicing elit. In minus dolor magnam! Tenetur quam maiores vel vero iste aperiam dolores ipsa, quae autem sunt quo quia omnis commodi, impedit recusandae.
       </p>
