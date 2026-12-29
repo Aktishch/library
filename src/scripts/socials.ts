@@ -27,7 +27,7 @@ export default (container: Document | HTMLElement = document) => {
     const timeSince = new Date().getTime() - lastTap
 
     if (timeSince < 300 && timeSince > 0) {
-      round.dataset.socialRound = round.dataset.socialRound === SHOW_VALUE ? '' : SHOW_VALUE
+      round.dataset.socialsRound = round.dataset.socialsRound === SHOW_VALUE ? '' : SHOW_VALUE
     }
 
     lastTap = new Date().getTime()
@@ -38,7 +38,7 @@ export default (container: Document | HTMLElement = document) => {
 
     if (!length) return
 
-    const radius = Number(social.dataset.social) * 100 || 100
+    const radius = Number(social.dataset.socials) * 100 || 100
     const step = (2 * Math.PI) / length
     let angle = 0
 
