@@ -1,4 +1,6 @@
 {% extends 'src/layouts/base.njk' %}
+{% from 'src/data/numbers.njk' import numbers %}
+{% from 'src/data/parallax.njk' import parallax %}
 {% from 'src/components/title.njk' import title %}
 {% from 'src/components/subtitle.njk' import subtitle %}
 {% from 'src/components/error.njk' import error %}
@@ -171,39 +173,6 @@
 
 {# Фильтр #}
 
-{% set filtering = ['text-style', 'form-validate', 'switches', 'file'] %}
-
-{% set numbers = [
-  {
-    text: 'text-4xl',
-    value: '36'
-  },
-  {
-    text: 'text-3xl',
-    value: '30'
-  },
-  {
-    text: 'text-2xl',
-    value: '24'
-  },
-  {
-    text: 'text-xl',
-    value: '20'
-  },
-  {
-    text: 'text-lg',
-    value: '18'
-  },
-  {
-    text: 'text-base',
-    value: '16'
-  },
-  {
-    text: 'text-xs',
-    value: '12'
-  }
-] %}
-
 <section class="wrapper relative text-white overflow-hidden min-h-screen" data-parallax>
   <div class="absolute inset-0 bg-grey dark:bg-dark" data-media>
     {{ loader() }}
@@ -219,7 +188,7 @@
       {{ image(src = '/img/pictures/circle-white', format = 'svg', className = 'absolute -bottom-8 -right-8 z-10 drop-shadow-md pointer-events-none w-16', data = 'data-parallax-layer="reverse" data-parallax-speed="4" data-parallax-depth="2"') }}
       {{ image(src = '/img/pictures/circle-red', format = 'svg', className = 'absolute bottom-0 -right-7 z-10 drop-shadow-md pointer-events-none w-16', data = 'data-scroll data-scroll-speed="-0.1"') }}
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-0 md:gap-4 relative bg-grey md:bg-transparent text-second md:text-white rounded-2xl md:rounded-none md:border-b md:border-solid md:border-white overflow-hidden md:pb-4 mb-5 md:mb-10 transition-[opacity,translate] duration-500 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10" data-anim>
-        {% for item in filtering %}
+        {% for item in ['text-style', 'form-validate', 'switches', 'file'] %}
         <button class="text-xl grow p-4 md:p-0 data-active:bg-second md:data-active:bg-transparent data-active:text-white md:data-active:text-primary data-active:pointer-events-none" data-filtering-category="filtering" data-filtering-value="{{ loop.index0 }}" {{ ('data-active' if loop.first) | safe }}>
           {{ item }}
         </button>
@@ -344,7 +313,7 @@
             <button class="btn btn-second btn-fill btn-lg" data-waved="dark" type="submit">Submit</button>
           </form>
           <div class="flex items-center justify-center mt-5">
-            <a class="text-second text-lg underline-offset-4 hover:underline cursor-pointer w-max" data-fancybox-dialog data-type="ajax" href="/dialogs/politics.html" draggable="false">Privacy policy</a>
+            <a class="text-second text-lg underline-offset-4 hover:underline cursor-pointer w-max" data-fancybox-dialog data-type="ajax" href="/dialogs/politics{{ extension }}" draggable="false">Privacy policy</a>
           </div>
         </div>
         <div data-filtering-card="filtering" data-filtering-value="2">
@@ -425,7 +394,7 @@
         <div data-filtering-card="filtering" data-filtering-value="3">
           <div class="w-full max-w-xs mx-auto" id="copy">
             <div class="flex items-center gap-3 w-full mb-5">
-              <a class="aspect-square relative bg-primary/40 rounded-full overflow-hidden shrink-0 w-10" data-fancybox-avatar data-type="ajax" href="/dialogs/avatar.html" draggable="false">
+              <a class="aspect-square relative bg-primary/40 rounded-full overflow-hidden shrink-0 w-10" data-fancybox-avatar data-type="ajax" href="/dialogs/avatar{{ extension }}{{ ('?theme=' ~ ('Аватар' | urlencode)) if isPhp }}" draggable="false">
                 <div class="flex items-center justify-center absolute inset-0 rounded-inherit">
                   {{ icon(id = 'user', className = 'icon text-white text-sm') }}
                 </div>
@@ -459,11 +428,11 @@
               </div>
             </form>
             <div class="flex flex-col gap-5 w-full">
-              <div class="relative" data-copy="http://localhost:9000/index.html#copy">
+              <div class="relative" data-copy="http://localhost:9000/#copy">
                 <button class="btn btn-gray btn-fill btn-lg w-full" data-copy-button data-waved="dark">Copy</button>
                 <span class="absolute top-full left-0 right-0 text-primary text-sm opacity-0 invisible transition-[opacity,visibility]" data-copy-result>Скопировано</span>
               </div>
-              <a class="btn btn-gray btn-fill btn-lg" data-waved="dark" data-fancybox-calendar data-type="ajax" href="/dialogs/calendar.html" draggable="false">Calendar</a>
+              <a class="btn btn-gray btn-fill btn-lg" data-waved="dark" data-fancybox-calendar data-type="ajax" href="/dialogs/calendar{{ extension }}" draggable="false">Calendar</a>
               <div class="relative" data-rendering="SL-QGLZC-KHQDJ2H">
                 <canvas hidden data-rendering-canvas="/img/pictures/certificate.jpg" width="540" height="750"></canvas>
                 <a class="btn btn-gray btn-fill btn-lg" data-rendering-link data-waved="dark" href="" download="certificate" draggable="false">Download canvas</a>
@@ -480,21 +449,6 @@
 </section>
 
 {# Параллакс #}
-
-{% set parallax = [
-  {
-    bg: 'https://i.ibb.co/JpJVJxq/Background.png',
-    img: 'https://i.ibb.co/Dw3q3tZ/cutout.png'
-  },
-  {
-    bg: 'https://i.ibb.co/ZdGBm4K/m-background.png',
-    img: 'https://i.ibb.co/RC70XmC/m-cutout.png'
-  },
-  {
-    bg: 'https://i.ibb.co/MDBcyMW/b-background.png',
-    img: 'https://i.ibb.co/bQNgD6y/b-cutout.png'
-  }
-] %}
 
 <section class="wrapper flex flex-col items-center justify-center bg-white dark:bg-black overflow-hidden" data-parallax>
   {{ subtitle(text = 'Parallax hovered', className = 'mb-8 transition-[opacity,translate] duration-500 not-data-[anim=show]:opacity-0 not-data-[anim=show]:translate-y-10', data = 'data-anim data-movement="blend"') }}

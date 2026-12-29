@@ -38,7 +38,7 @@ import shop from '@scripts/shop'
 import sidebar from '@scripts/sidebar'
 import smartMenu from '@scripts/smart-menu'
 import snowflakes from '@scripts/snowflakes'
-import social from '@scripts/social'
+import socials from '@scripts/socials'
 import submitHandler from '@scripts/submit-handler'
 import swiper from '@scripts/swiper'
 import theme from '@scripts/theme'
@@ -107,7 +107,7 @@ const initApplication = () => {
     sidebar()
     smartMenu()
     snowflakes()
-    social()
+    socials()
     submitHandler()
     swiper()
     theme()

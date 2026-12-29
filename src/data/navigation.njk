@@ -1,0 +1,34 @@
+{% set navigation = {
+  pages: [
+    {
+      href: '/',
+      text: 'Front-page'
+    },
+    {
+      href: '/primary'  ~ extension,
+      text: 'Primary-page'
+    },
+    {
+      href: '/second' ~ extension,
+      text: 'Second-page'
+    },
+    {
+      href: '/icons' ~ extension,
+      text: 'Icons-page'
+    }
+  ],
+  blocks: [
+    {
+      href: '#header',
+      text: 'Header'
+    },
+    {
+      href: '#player',
+      text: 'Player'
+    },
+    {
+      href: '#footer',
+      text: 'Footer'
+    }
+  ]
+} %}

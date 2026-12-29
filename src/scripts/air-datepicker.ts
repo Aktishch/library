@@ -43,7 +43,7 @@ export const initCalendar = (container: Document | HTMLElement = document) => {
       const classes = condition
         ? 'btn btn-primary btn-fill text-sm data-active:opacity-50 data-active:pointer-events-none'
         : 'pointer-events-none'
-      const attrs = {
+      const attrs: Record<string, string | number | undefined> = {
         'data-filtering-category': 'calendar',
         'data-filtering-value': `${date.getDate()}-${date.getMonth() + 1}-${date.getFullYear()}`,
         'data-waved': ''

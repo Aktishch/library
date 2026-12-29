@@ -1,44 +1,10 @@
+{% from 'src/data/navigation.njk' import navigation %}
+{% from 'src/data/socials.njk' import socials %}
+{% from 'src/data/palette.njk' import palette %}
 {% from 'src/components/preloader.njk' import preloader %}
 {% from 'src/components/image.njk' import image %}
 {% from 'src/components/icon.njk' import icon %}
 {% from 'src/components/loader.njk' import loader %}
-
-{% set social = ['ok', 'yt', 'inst', 'tw', 'fb', 'vk'] %}
-
-{% set nav = {
-  pages: [
-    {
-      href: 'index.html',
-      text: 'Front-page'
-    },
-    {
-      href: 'primary.html',
-      text: 'Primary-page'
-    },
-    {
-      href: 'second.html',
-      text: 'Second-page'
-    },
-    {
-      href: 'icons.html',
-      text: 'Icons-page'
-    }
-  ],
-  blocks: [
-    {
-      href: '#header',
-      text: 'Header'
-    },
-    {
-      href: '#player',
-      text: 'Player'
-    },
-    {
-      href: '#footer',
-      text: 'Footer'
-    }
-  ]
-} %}
 
 <!doctype html>
 <html data-domain="localhost" data-source="http://localhost:9000" lang="ru">
@@ -77,7 +43,7 @@
       {{ image(src = '/img/pictures/logo', format = 'png', className = 'w-full') }}
     </a>
     <nav class="lg:flex hidden items-center justify-between gap-4 w-full max-w-4xl ml-auto">
-      {% for item in nav.pages %}
+      {% for item in navigation.pages %}
       <a class="btn btn-second font-normal uppercase text-sm underline-offset-4 hover:underline p-1" data-waved href="{{ item.href }}" draggable="false">
         {{ item.text }}
       </a>
@@ -89,7 +55,7 @@
         </button>
         <div class="absolute top-10 right-0 bg-white rounded-lg shadow-md opacity-0 invisible scale-90 transition-[opacity,visibility,scale] w-full group-data-[accordion=active]/accordion:opacity-100 group-data-[accordion=active]/accordion:visible group-data-[accordion=active]/accordion:scale-100" data-accordion-content>
           <div class="flex flex-col gap-4 p-4">
-            {% for item in nav.blocks %}
+            {% for item in navigation.blocks %}
             <a class="btn btn-gray text-sm underline-offset-4 hover:underline" data-waved="dark" href="{{ item.href }}" draggable="false">
               {{ item.text }}
             </a>
@@ -105,54 +71,6 @@
 
   {# Меню #}
 
-  {% set palette = [
-    {
-      text: 'Первичный',
-      name: 'primary',
-      value: '#af1a4c'
-    },
-    {
-      text: 'Вторичный',
-      name: 'second',
-      value: '#d7a751'
-    },
-    {
-      text: 'Черный',
-      name: 'black',
-      value: '#000000'
-    },
-    {
-      text: 'Белый',
-      name: 'white',
-      value: '#ffffff'
-    },
-    {
-      text: 'Темно-серый',
-      name: 'gray',
-      value: '#b2b2b2'
-    },
-    {
-      text: 'Светло-серый',
-      name: 'grey',
-      value: '#f6f7f9'
-    },
-    {
-      text: 'Темный',
-      name: 'dark',
-      value: '#303030'
-    },
-    {
-      text: 'Красный',
-      name: 'red',
-      value: '#be1b1b'
-    },
-    {
-      text: 'Зеленый',
-      name: 'green',
-      value: '#27ae60'
-    }
-  ] %}
-
   <aside class="group/menu fixed inset-0 z-40 bg-black/50 transition-[opacity,visibility] duration-100 not-data-open:invisible not-data-open:opacity-0" data-menu data-sidebar="menu" data-breakpoint="lg" data-lenis-prevent>
     <div class="flex flex-col bg-black/70 backdrop-blur-sm overflow-auto transition-[opacity,visibility,translate] duration-300 size-full max-w-93.75 group-not-data-open/menu:invisible group-not-data-open/menu:opacity-0 group-not-data-open/menu:-translate-x-full">
       <div class="flex items-center justify-between gap-2 bg-black transition-transform duration-500 delay-300 p-4 group-not-data-open/menu:-translate-y-full">
@@ -165,7 +83,7 @@
         </button>
       </div>
       <nav class="flex flex-col items-start gap-4 text-white transition-[opacity,visibility,translate] duration-700 delay-500 px-4 pt-4 pb-10 group-not-data-open/menu:invisible group-not-data-open/menu:opacity-0 group-not-data-open/menu:-translate-x-full">
-        {% for item in nav.pages %}
+        {% for item in navigation.pages %}
         <a class="text-xl underline-offset-4 hover:underline" href="{{ item.href }}" draggable="false">
           {{ item.text }}
         </a>
@@ -177,7 +95,7 @@
           </button>
           <div data-accordion-content>
             <div class="flex flex-col items-start gap-2 pl-5 pt-2">
-              {% for item in nav.blocks %}
+              {% for item in navigation.blocks %}
               <a class="text-lg underline-offset-4 hover:underline" data-sidebar-close="menu" href="{{ item.href }}" draggable="false">
                 {{ item.text }}
               </a>
@@ -202,7 +120,7 @@
           <button class="btn btn-second btn-fill btn-lg w-full" data-palette-reset data-waved="dark">Сбросить всё</button>
         </div>
         <div class="flex items-center justify-center gap-4">
-          {% for item in social %}
+          {% for item in socials %}
           <a class="btn btn-second rounded-full" data-waved="dark" href="" draggable="false">
             {{ icon(id = item, className = 'icon text-3xl') }}
           </a>
@@ -214,15 +132,15 @@
 
   {# Перетаскиваемое социальное меню #}
 
-  <nav class="flex flex-col items-center justify-center fixed bottom-2 -left-12 z-20 rounded-full pointer-events-none select-none touch-none size-48" data-social="0.7" data-draggable-parent="draggable">
-    <div class="absolute inset-0 bg-primary/30 rounded-full pointer-events-auto transition ease-in-out duration-300 not-data-[social-round=show]:scale-0 not-data-[social-round=show]:-rotate-180 not-data-[social-round=show]:opacity-0" data-social-round>
-      {% for item in social %}
-      <a class="btn btn-second absolute rounded-full" data-social-link data-waved="dark" href="" draggable="false">
+  <nav class="flex flex-col items-center justify-center fixed bottom-2 -left-12 z-20 rounded-full pointer-events-none select-none touch-none size-48" data-socials="0.7" data-draggable-parent="draggable">
+    <div class="absolute inset-0 bg-primary/30 rounded-full pointer-events-auto transition ease-in-out duration-300 not-data-[socials-round=show]:scale-0 not-data-[socials-round=show]:-rotate-180 not-data-[socials-round=show]:opacity-0" data-socials-round>
+      {% for item in socials %}
+      <a class="btn btn-second absolute rounded-full" data-socials-link data-waved="dark" href="" draggable="false">
         {{ icon(id = item, className = 'icon text-3xl') }}
       </a>
       {% endfor %}
     </div>
-    <button class="btn btn-primary btn-contur rounded-full shadow-md pointer-events-auto size-10 p-1 before:content-auto before:block before:bg-current before:rounded-inherit before:size-full" data-social-button data-waved data-draggable="draggable"></button>
+    <button class="btn btn-primary btn-contur rounded-full shadow-md pointer-events-auto size-10 p-1 before:content-auto before:block before:bg-current before:rounded-inherit before:size-full" data-socials-button data-waved data-draggable="draggable"></button>
   </nav>
 
   {# Переключатель темы #}
@@ -323,7 +241,7 @@
     <address class="text-center">
       ​Рождественская набережная, <br> 45/1​5 офис; 3 этаж
     </address>
-    <a class="btn btn-second text-lg w-max p-1" data-waved data-fancybox-dialog data-type="ajax" href="/dialogs/politics.html" draggable="false">Privacy policy</a>
+    <a class="btn btn-second text-lg w-max p-1" data-waved data-fancybox-dialog data-type="ajax" href="/dialogs/politics{{ extension }}" draggable="false">Privacy policy</a>
     <span>© 2026</span>
     <span class="text-lg">
       Разработка: <a class="underline w-max" href="https://stdkit.ru/" target="_blank" draggable="false">Студия К.И.Т.</a>

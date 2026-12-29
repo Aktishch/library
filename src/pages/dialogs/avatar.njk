@@ -2,9 +2,13 @@
 {% from 'src/components/image.njk' import image %}
 {% from 'src/components/error.njk' import error %}
 
+{% if isPhp %}
+<?php $theme = isset($_GET['theme']) ? $_GET['theme'] : null; ?>
+{% endif %}
+
 <div class="bg-white dark:bg-black text-black dark:text-white rounded-xl w-80 max-w-full px-5 py-10">
   <form data-form="avatar">
-    <input type="hidden" value="Тема" name="theme">
+    <input type="hidden" value="{{ ('<?= $theme ?>' if isPhp else 'Тема') | safe }}" name="theme">
     <div data-preview="avatar" data-size="1">
       <div class="relative mb-5">
         <div class="aspect-square relative bg-primary rounded-full overflow-hidden transition-opacity w-1/2 mx-auto" data-preview-drag>

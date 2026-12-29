@@ -1,26 +1,26 @@
 import { getData, IS_RU, logError } from '@utils'
 
-const DATA_SOCIAL = getData('social')
+const DATA_SOCIALS = getData('socials')
 const SHOW_VALUE = 'show'
 
 export default (container: Document | HTMLElement = document) => {
-  const social: HTMLDivElement | null = container.querySelector(`*[${DATA_SOCIAL}]`)
+  const social: HTMLDivElement | null = container.querySelector(`*[${DATA_SOCIALS}]`)
 
   if (!social) return
 
-  const round: HTMLDivElement | null = social.querySelector(`*[${DATA_SOCIAL}-round]`)
-  const button: HTMLButtonElement | null = social.querySelector(`*[${DATA_SOCIAL}-button]`)
+  const round: HTMLDivElement | null = social.querySelector(`*[${DATA_SOCIALS}-round]`)
+  const button: HTMLButtonElement | null = social.querySelector(`*[${DATA_SOCIALS}-button]`)
 
   if (!round || !button) {
     logError(
       IS_RU
-        ? `У ${DATA_SOCIAL} отсутствует дочерний элемент ${DATA_SOCIAL}-(round, button)`
-        : `The ${DATA_SOCIAL} does not have a ${DATA_SOCIAL}-(round, button) child element`
+        ? `У ${DATA_SOCIALS} отсутствует дочерний элемент ${DATA_SOCIALS}-(round, button)`
+        : `The ${DATA_SOCIALS} does not have a ${DATA_SOCIALS}-(round, button) child element`
     )
     return
   }
 
-  const links = social.querySelectorAll<HTMLAnchorElement>(`*[${DATA_SOCIAL}-link]`)
+  const links = social.querySelectorAll<HTMLAnchorElement>(`*[${DATA_SOCIALS}-link]`)
   let lastTap: number
 
   const checkSocial = () => {

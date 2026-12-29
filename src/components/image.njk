@@ -1,4 +1,4 @@
-{% macro image(src, format = none, className = none, data = none) %}
+{% macro image(src, format = none, className = none, data = none, alt = none) %}
 {% set loading = none %}
 {% set source = none %}
 
@@ -12,5 +12,5 @@
 {% set source = src ~ '.' ~ format %}
 {% endif %}
 
-<img {{ ('class="' ~ className ~ '"' if className) | safe }} {{ (data if data) | safe }} {{ ('loading="' ~ loading ~ '"' if loading) | safe }} {{ ('src="' ~ source ~ '"' if source) | safe }} draggable="false" alt="">
+<img {{ ('class="' ~ className ~ '"' if className) | safe }} {{ (data if data) | safe }} {{ ('src="' ~ source ~ '"' if source) | safe }} {{ ('loading="' ~ loading ~ '"' if loading) | safe }} {{ ('alt="' ~ alt ~ '"' if alt) | safe }} draggable="false">
 {% endmacro %}

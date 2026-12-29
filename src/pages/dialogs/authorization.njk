@@ -2,7 +2,7 @@
 {% from 'src/components/icon.njk' import icon %}
 
 <div class="bg-white dark:bg-black text-black dark:text-white rounded-xl w-96 max-w-full px-5 py-10">
-  <form class="flex flex-col gap-5" data-form action="/primary.html">
+  <form class="flex flex-col gap-5" data-form action="/primary{{ extension }}">
     <input type="hidden" value="Тема" name="theme">
     <label data-label>
       <h5 class="font-medium text-xl mb-2">
@@ -28,6 +28,6 @@
     <button class="btn btn-second btn-fill btn-lg" data-waved="dark" type="submit">Enter</button>
   </form>
   <div class="flex justify-center mt-5">
-    <a class="text-second text-lg underline-offset-4 hover:underline" data-fancybox-dialog data-type="ajax" href="/dialogs/politics.html" draggable="false">Privacy policy</a>
+    <a class="text-second text-lg underline-offset-4 hover:underline" data-fancybox-dialog data-type="ajax" href="/dialogs/politics{{ extension }}" draggable="false">Privacy policy</a>
   </div>
 </div>
